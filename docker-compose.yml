@@ -1,0 +1,14 @@
+services:
+  legallint:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-claude-sonnet-4-6}
+      - LEGALLINT_DB_PATH=/app/data/legallint.sqlite
+    volumes:
+      - legallint-data:/app/data
+
+volumes:
+  legallint-data:

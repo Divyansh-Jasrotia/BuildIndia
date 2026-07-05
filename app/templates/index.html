@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LegalLint</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>LegalLint</h1>
+        <p>Formal contradiction detector for encoded building-code rules.</p>
+      </div>
+      <div class="status" id="status">Ready</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel input-panel">
+        <div class="panel-head">
+          <h2>Law Text</h2>
+          <button id="loadDemo">Load Demo Data</button>
+        </div>
+        <textarea id="lawText" spellcheck="false"></textarea>
+        <div class="actions">
+          <button id="ingest">1. Split Clauses</button>
+          <button id="formalize">2. Extract Rules</button>
+          <button id="analyze">3. Run Z3</button>
+        </div>
+        <label class="file-label">
+          Upload .txt/.pdf
+          <input id="fileInput" type="file" accept=".txt,.pdf" />
+        </label>
+        <p class="guardrail">
+          Results mean these structured rules, as encoded, are logically inconsistent. They are not legal advice.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Clauses</h2>
+          <span id="clauseCount">0</span>
+        </div>
+        <div id="clauses" class="scroll"></div>
+      </section>
+
+      <section class="panel rules-panel">
+        <div class="panel-head">
+          <h2>Structured Rules</h2>
+          <span id="ruleCount">0</span>
+        </div>
+        <div id="warnings" class="warnings"></div>
+        <textarea id="rulesJson" class="json-editor" spellcheck="false"></textarea>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Knowledge Graph</h2>
+          <span id="graphCount">0 links</span>
+        </div>
+        <svg id="graph" viewBox="0 0 720 360" role="img" aria-label="Rule graph"></svg>
+      </section>
+
+      <section class="panel report-panel">
+        <div class="panel-head">
+          <h2>Contradiction Report</h2>
+          <span id="reportId"></span>
+        </div>
+        <div id="report" class="report"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
